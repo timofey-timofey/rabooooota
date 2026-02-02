@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Личный кабинет клиента</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/uikit@3.25.7/dist/css/uikit.min.css" />
+    <script src="https://cdn.jsdelivr.net/npm/uikit@3.25.7/dist/js/uikit.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/uikit@3.25.7/dist/js/uikit-icons.min.js"></script>
+</head>
+<body>
+    <h1>Добро пожаловать, {{ request.user.full_name }}!</h1>
+    <p>Вы вошли как <strong>Клиент</strong>.</p>
+
+    <a href="{% url 'products' %}">Просмотреть товары</a> |
+    <a href="{% url 'logout' %}">Выйти</a>
+
+</body>
+</html>

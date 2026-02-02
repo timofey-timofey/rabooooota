@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/uikit@3.25.7/dist/css/uikit.min.css" />
+    <script src="https://cdn.jsdelivr.net/npm/uikit@3.25.7/dist/js/uikit.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/uikit@3.25.7/dist/js/uikit-icons.min.js"></script>
+  <title>Режим гостья</title>
+</head>
+<body>
+    <header>
+        <h1>Каталог товаров</h1>
+
+        <div class="nav-links">
+            <a href="{% url 'home' %}">На главную</a>
+        </div>
+    </header>
+<table class="uk-table uk-table-striped">
+            <thead>
+                <tr>
+                    <th>Артикул</th>
+                    <th>Наименование товара</th>
+                    <th>Цена</th>
+                    <th>Производитель</th>
+                    <th>Категория</th>
+                    <th>Описание товара</th>
+                    <th>Количество на складе</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for product in products %}
+                <tr>
+                    <td>{{ product.article }}</td>
+                    <td>{{ product.name }}</td>
+                    <td>{{ product.price }}руб.</td>
+                    <td>{{ product.manufacturer.name }}</td>
+                    <td>{{ product.category.name }}</td>
+                    <td>{{ product.description.name }}</td>
+                    <td>{{ product.stock_quantity }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+</body>
+</html>
